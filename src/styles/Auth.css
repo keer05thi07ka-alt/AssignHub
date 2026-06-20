@@ -1,0 +1,54 @@
+/* Auth shared styles — input icons, links */
+.input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.9rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.input-with-icon {
+  padding-left: 2.6rem !important;
+}
+
+.input-with-icon-right {
+  padding-right: 2.6rem !important;
+}
+
+.input-icon-right {
+  position: absolute;
+  right: 0.9rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: var(--transition);
+}
+
+.input-icon-right:hover {
+  color: var(--primary-light);
+}
+
+.auth-link {
+  color: var(--primary-light);
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.auth-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.auth-card--wide {
+  max-width: 520px;
+}

@@ -1,0 +1,24 @@
+/* ── App Layout ── */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.layout__main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.layout__content {
+  padding: 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  animation: fadeInUp 0.4s ease;
+}
+
+@media (max-width: 768px) {
+  .layout__content {
+    padding: 1.25rem 1rem 6rem; /* bottom padding for mobile nav */
+  }
+}
