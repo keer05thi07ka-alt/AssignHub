@@ -213,8 +213,8 @@ const SubmissionTracker = () => {
                               <span style={{ fontWeight: 600 }}>{student.name}</span>
                             </div>
                           </td>
-                          <td>{student.rollNumber}</td>
-                          <td>
+                          <td data-label="Roll Number">{student.rollNumber}</td>
+                          <td data-label="Status">
                             {status === 'submitted' ? (
                               <span className="badge badge-approved">
                                 <RiCheckboxCircleLine /> Submitted {isLate && '(LATE)'}
@@ -229,10 +229,10 @@ const SubmissionTracker = () => {
                               </span>
                             )}
                           </td>
-                          <td style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+                          <td data-label="Submitted At" style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                             {submission ? formatDate(submission.submittedAt) : '—'}
                           </td>
-                          <td>
+                          <td data-label="Submission">
                             {submission ? (
                               <div style={{ display: 'flex', gap: '0.5rem' }}>
                                 {submission.fileUrl && (

@@ -1,5 +1,6 @@
 import React from 'react';
 import StudentSidebar from '../StudentSidebar';
+import MobileHeader from '../MobileHeader';
 import '../../styles/Layout.css';
 
 const StudentLayout = ({ children }) => {
@@ -7,6 +8,7 @@ const StudentLayout = ({ children }) => {
     <div className="layout">
       <StudentSidebar />
       <main className="layout__main">
+        <MobileHeader role="student" />
         <div className="layout__content">{children}</div>
       </main>
     </div>
@@ -14,3 +16,4 @@ const StudentLayout = ({ children }) => {
 };
 
 export default StudentLayout;
+

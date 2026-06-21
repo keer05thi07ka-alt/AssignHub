@@ -144,17 +144,17 @@ const StudentManagement = () => {
                       <span style={{ fontWeight: 600 }}>{student.name}</span>
                     </div>
                   </td>
-                  <td>
+                  <td data-label="Roll Number">
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'var(--text-secondary)' }}>
                       <RiHashtag size={13} /> {student.rollNumber}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="Email">
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'var(--text-secondary)' }}>
                       <RiMailLine size={13} /> {student.email}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="Status">
                     {student.status === 'approved' ? (
                       <span className="badge badge-approved">Approved</span>
                     ) : student.status === 'rejected' ? (
@@ -163,7 +163,7 @@ const StudentManagement = () => {
                       <span className="badge badge-pending">Pending</span>
                     )}
                   </td>
-                  <td style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>
+                  <td data-label="Registered" style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                       <RiCalendarLine size={13} /> {formatDate(student.createdAt)}
                     </span>

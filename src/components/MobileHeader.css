@@ -1,0 +1,90 @@
+.mobile-header {
+  display: none;
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 150;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.03);
+}
+
+.mobile-header__left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mobile-header__logo {
+  font-size: 1.35rem;
+  color: var(--primary);
+}
+
+.mobile-header__brand {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.mobile-header__right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mobile-header__user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mobile-header__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.mobile-header__avatar--student {
+  background: linear-gradient(135deg, var(--accent), var(--success));
+}
+
+.mobile-header__username {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.mobile-header__logout {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.mobile-header__logout:hover {
+  color: var(--danger);
+}
+
+@media (max-width: 768px) {
+  .mobile-header {
+    display: flex;
+  }
+}

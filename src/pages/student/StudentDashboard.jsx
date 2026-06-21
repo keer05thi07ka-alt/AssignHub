@@ -161,10 +161,10 @@ const StudentDashboard = () => {
                           </div>
                         )}
                       </td>
-                      <td>
+                      <td data-label="Type">
                         <span style={{ textTransform: 'capitalize' }}>{asgn.type}</span>
                       </td>
-                      <td>
+                      <td data-label="Deadline">
                         <span style={{
                           color: status.isLate && !status.isSubmitted ? 'var(--danger)' : 'inherit',
                           fontWeight: status.isLate && !status.isSubmitted ? 600 : 400
@@ -172,7 +172,7 @@ const StudentDashboard = () => {
                           {formatDate(asgn.deadline)}
                         </span>
                       </td>
-                      <td>
+                      <td data-label="Status">
                         <span className={`badge ${status.class}`}>
                           {status.label}
                         </span>

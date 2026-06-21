@@ -28,3 +28,4 @@ dist_electron
 *.tmp
 .env
 
+.vercel
