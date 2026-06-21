@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { RiBookmarkLine, RiLockLine, RiMailLine, RiEyeLine, RiEyeOffLine } from 'react-icons/ri';
+import {
+  RiBookmarkLine, RiLockLine, RiMailLine,
+  RiEyeLine, RiEyeOffLine, RiErrorWarningLine, RiRefreshLine,
+} from 'react-icons/ri';
 import { loginUser } from '../../firebase/auth';
-import { getUserDoc } from '../../firebase/firestore';
+import { getUserDoc, checkAdminExists } from '../../firebase/firestore';
 import { toast } from 'react-toastify';
+import '../../styles/Auth.css';
+
 
 const AdminLogin = () => {
   const navigate = useNavigate();
@@ -11,11 +16,18 @@ const AdminLogin = () => {
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  // null = no alert | 'no-account' | 'wrong-password'
+  const [alertType, setAlertType] = useState(null);
+
+  const handleChange = (e) => {
+    setAlertType(null); // clear alert on any input change
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setAlertType(null);
     try {
       const cred = await loginUser(form.email, form.password);
       const profile = await getUserDoc(cred.user.uid);
@@ -28,9 +40,21 @@ const AdminLogin = () => {
       toast.success('Welcome back, Admin!');
       navigate('/admin/dashboard');
     } catch (err) {
-      toast.error(err.message.includes('invalid-credential')
-        ? 'Invalid email or password'
-        : err.message);
+      if (err.message.includes('invalid-credential')) {
+        // Distinguish: is there NO admin account at all, or just wrong credentials?
+        try {
+          const adminExists = await checkAdminExists();
+          if (!adminExists) {
+            setAlertType('no-account');
+          } else {
+            setAlertType('wrong-password');
+          }
+        } catch {
+          setAlertType('wrong-password');
+        }
+      } else {
+        toast.error(err.message);
+      }
     } finally {
       setLoading(false);
     }
@@ -46,6 +70,39 @@ const AdminLogin = () => {
 
         <h1 className="auth-card__title">Admin Portal</h1>
         <p className="auth-card__sub">Sign in to manage assignments and students</p>
+
+        {/* ── Alert banners ───────────────────────────── */}
+        {alertType === 'no-account' && (
+          <div className="login-alert login-alert--warn">
+            <RiErrorWarningLine className="login-alert__icon" />
+            <div className="login-alert__body">
+              <strong>No admin account found.</strong>
+              <p>
+                It looks like the admin account hasn't been set up in this browser yet,
+                or browser data was cleared. Please re-initialize to create the account.
+              </p>
+              <Link to="/setup" className="btn btn-primary login-alert__btn">
+                <RiRefreshLine /> Re-initialize Admin Account
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {alertType === 'wrong-password' && (
+          <div className="login-alert login-alert--error">
+            <RiErrorWarningLine className="login-alert__icon" />
+            <div className="login-alert__body">
+              <strong>Incorrect email or password.</strong>
+              <p>
+                Double-check your credentials and try again. If you forgot your password,
+                you can re-initialize the admin account below (this will reset it).
+              </p>
+              <Link to="/setup" className="login-alert__reset-link">
+                Re-initialize account instead →
+              </Link>
+            </div>
+          </div>
+        )}
 
         <div className="form-group">
           <label className="form-label">Email Address</label>

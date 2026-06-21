@@ -52,3 +52,78 @@
 .auth-card--wide {
   max-width: 520px;
 }
+
+/* ── Login Alert Banners ───────────────────────────────────────── */
+.login-alert {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  animation: fadeSlideIn 0.3s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-alert--warn {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #fbbf24;
+}
+
+.login-alert--error {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #f87171;
+}
+
+.login-alert__icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.login-alert__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.login-alert__body strong {
+  font-size: 0.9rem;
+}
+
+.login-alert__body p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.login-alert__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.82rem;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.login-alert__reset-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: #f87171;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: opacity 0.2s;
+}
+
+.login-alert__reset-link:hover {
+  opacity: 0.75;
+}
