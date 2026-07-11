@@ -35,6 +35,20 @@ export const registerUser = async (email, password) => {
   return { user: currentUser };
 };
 
+export const registerAdmin = async (email, password) => {
+  const users = JSON.parse(localStorage.getItem('assignhub_auth_users') || '{}');
+  // Reuse existing UID if the admin email is already registered, otherwise create new
+  const uid = users[email.toLowerCase()]?.uid || 'uid_' + Math.random().toString(36).substr(2, 9);
+  users[email.toLowerCase()] = { uid, email, password };
+  localStorage.setItem('assignhub_auth_users', JSON.stringify(users));
+
+  const currentUser = { uid, email };
+  localStorage.setItem('assignhub_current_user', JSON.stringify(currentUser));
+  notifyAuthChange(currentUser);
+
+  return { user: currentUser };
+};
+
 export const loginUser = async (email, password) => {
   const users = JSON.parse(localStorage.getItem('assignhub_auth_users') || '{}');
   const user = users[email.toLowerCase()];

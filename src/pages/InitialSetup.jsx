@@ -4,7 +4,7 @@ import {
   RiBookmarkLine, RiShieldCheckLine, RiLockLine, RiMailLine,
   RiUserLine, RiEyeLine, RiEyeOffLine,
 } from 'react-icons/ri';
-import { registerUser } from '../firebase/auth';
+import { registerAdmin } from '../firebase/auth';
 import { createUserDoc, checkAdminExists } from '../firebase/firestore';
 import { toast } from 'react-toastify';
 import '../../src/styles/Auth.css';
@@ -22,37 +22,19 @@ const InitialSetup = () => {
 
   const handleSetup = async (e) => {
     e.preventDefault();
-    setChecking(true);
-    try {
-      const exists = await checkAdminExists();
-      if (exists) {
-        toast.info('Admin account already exists. Please log in.');
-        navigate('/admin/login');
-        return;
-      }
-    } catch {
-      // ok to continue
-    }
-
-    setChecking(false);
     setSeeding(true);
     try {
-      const cred = await registerUser(override.email, override.password);
+      const cred = await registerAdmin(override.email, override.password);
       await createUserDoc(cred.user.uid, {
         name:  adminName || 'Admin',
         email: override.email,
         role:  'admin',
         status: 'approved',
       });
-      toast.success('Admin account created! You can now log in.');
+      toast.success('Admin account initialized! You can now log in.');
       navigate('/admin/login');
     } catch (err) {
-      if (err.message.includes('email-already-in-use')) {
-        toast.warning('Admin email already registered. Redirecting to login…');
-        navigate('/admin/login');
-      } else {
-        toast.error(err.message);
-      }
+      toast.error(err.message);
     } finally {
       setSeeding(false);
     }
