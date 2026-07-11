@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import {
   RiBookmarkLine, RiShieldCheckLine, RiFileTextLine,
   RiTeamLine, RiBellLine, RiBarChartLine, RiArrowRightLine,
-  RiCheckboxCircleLine,
+  RiCheckboxCircleLine, RiDatabaseLine
 } from 'react-icons/ri';
+import { seedDemoData } from '../firebase/seeder';
+import { toast } from 'react-toastify';
 import './LandingPage.css';
 
 const features = [
@@ -48,6 +50,18 @@ const features = [
 
 const LandingPage = () => {
   const navigate = useNavigate();
+
+  const handleSeedDemo = () => {
+    try {
+      seedDemoData();
+      toast.success('✨ Demo workspace seeded successfully!');
+      setTimeout(() => {
+        navigate('/admin/login');
+      }, 1000);
+    } catch (err) {
+      toast.error('Failed to seed data: ' + err.message);
+    }
+  };
 
   return (
     <div className="landing">
@@ -97,6 +111,9 @@ const LandingPage = () => {
             </button>
             <button className="btn btn-outline btn-lg" onClick={() => navigate('/admin/login')}>
               Admin Portal
+            </button>
+            <button className="btn btn-accent btn-lg" onClick={handleSeedDemo} style={{ gap: '0.45rem' }}>
+              <RiDatabaseLine /> Seed Demo Workspace
             </button>
           </div>
           <div className="landing__hero-stats">
